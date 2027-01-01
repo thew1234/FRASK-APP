@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from datetime import datetime
 
 app = Flask(__name__)
@@ -31,4 +31,9 @@ def show_news_item(id):
                            id=news_item['id'],
                            title=news_item['title'],
                            body=news_item['body'])
+
+@app.route('/news/create/', methods=['POST'])
+def create_news_item():
+    print(request.form)
+    return ''
 
